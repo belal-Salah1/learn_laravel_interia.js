@@ -7,10 +7,12 @@
     </Head>
     <div>
         <header>
-            <nav class="bg-gray-200 p-4"> 
-                <div class="space-x-6 ">
-                    <Link href="/" class="text-base">Home</Link>
-                    <Link href="/about" class="text-base">About</Link>
+            
+            <nav class="flex justify-between bg-gray-200 p-4"> 
+                <h1 class="text-3x font-bold">{{ $page.props.auth.user }}</h1>
+                <div class="space-x-6">
+                    <Link :href="route('home')" class="text-base">Home</Link>
+                    <Link :href="route('about')" class="text-base">About</Link>
                 </div>
             </nav>
         </header>
