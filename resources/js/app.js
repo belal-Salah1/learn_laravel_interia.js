@@ -18,4 +18,10 @@ createInertiaApp({
             .component('Link', Link)
             .mount(el)
     },
+
+    progress: {
+        delay: 250,
+        includeCSS: false,
+        showSpinner: true,
+    },
 })

@@ -9,3 +9,29 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+
+#nprogress .bar {
+    background-color: gray;
+    height: 4px;
+}
+#nprogress .peg {
+    box-shadow: 0 0 10px gray, 0 0 5px gray ;
+} 
+
+#nprogress .spinner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    margin-top: -9px;
+    margin-left: -9px;
+    z-index: 1031;
+}
+
+#nprogress .spinner-icon {
+    width: 40px;
+    height: 40px;
+    border-width: 4px;
+    border-top-color: gray  ;
+    border-left-color: gray ;
+}
