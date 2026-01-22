@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UserLoginRequest;
 use App\Http\Requests\UserValidateRequst;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -20,5 +21,20 @@ class AuthController extends Controller
         // redirect to the home page
         return redirect()->route('home');
 
+    }
+
+    public function login(UserLoginRequest $request)
+    {
+        $credentials = $request->validated();
+
+        if (Auth::attempt($credentials, $request->remember)) {
+            $request->session()->regenerate();
+
+            return redirect()->intended('dashboard');
+        }
+
+        return back()->withErrors([
+            'email' => 'The provided credentials do not match our records.',
+        ]);
     }
 }

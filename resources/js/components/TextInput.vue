@@ -20,6 +20,7 @@ defineProps({
             :id="id"
             :type="type"
             class="border border-gray-300 rounded-md p-2"
+            :class="{ 'ring-1 ring-red-500': message }"
             :placeholder="placeholderText"
             v-model="model"
         />
