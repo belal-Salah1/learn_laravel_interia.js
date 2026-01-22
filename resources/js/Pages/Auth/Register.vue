@@ -32,28 +32,30 @@ const submit = () => {
                 label="Name"
                 placeholderText="Enter your name"
                 v-model="form.name"
-                :errors="form.errors.name"
+                :type="text"
+                :message="form.errors.name"
             ></text-input>
             <text-input
                 id="email"
                 label="Email"
                 placeholderText="Enter your email"
+                :type="email"
                 v-model="form.email"
-                :errors="form.errors.email"
+                :message="form.errors.email"
             ></text-input>
             <text-input
                 id="password"
                 label="Password"
                 placeholderText="Enter your password"
                 v-model="form.password"
-                :errors="form.errors.password"
+                :message="form.errors.password"
             ></text-input>
             <text-input
                 id="password_confirmation"
                 label="Password Confirmation"
                 placeholderText="Enter your password confirmation"
                 v-model="form.password_confirmation"
-                :errors="form.errors.password_confirmation"
+                :message="form.errors.password_confirmation"
             ></text-input>
             <div class="text-left">
                 <p>
@@ -63,7 +65,12 @@ const submit = () => {
             </div>
             <button
                 type="submit"
-                class="bg-blue-500 text-white px-4 py-2 rounded-md"
+                class="text-white px-4 py-2 rounded-md"
+                :class="
+                    form.processing
+                        ? 'bg-gray-500 cursor-not-allowed'
+                        : 'bg-blue-500 cursor-pointer'
+                "
                 :disabled="form.processing"
             >
                 Register
