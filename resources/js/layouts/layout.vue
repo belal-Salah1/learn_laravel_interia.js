@@ -12,8 +12,9 @@
                 <h1 class="text-3x font-bold">{{ $page.props.auth.user }}</h1>
                 <div class="space-x-6">
                     <Link :href="route('home')" class="text-base">Home</Link>
-                    <Link :href="route('about')" class="text-base">About</Link>
+                    <Link :href="route('register')" class="text-base">Register</Link>
                 </div>
+               
             </nav>
         </header>
 
