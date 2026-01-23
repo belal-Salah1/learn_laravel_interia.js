@@ -1,10 +1,27 @@
 <script setup>
 import paginationLinks from "../components/paginationLinks.vue";
-import { computed } from "vue";
+import { ref, watch } from "vue";
+import { router } from "@inertiajs/vue3";
+// import { throttle } from "lodash";
+import { debounce } from "lodash";
 
 const props = defineProps({
     users: Object,
 });
+
+const search = ref("");
+watch(
+    search,
+    debounce(
+        (searchValue) =>
+            router.get(
+                "/",
+                { search: searchValue },
+                { preserveState: true, preserveScroll: true },
+            ),
+        300,
+    ),
+);
 
 const getDate = (date) => {
     return new Date(date).toLocaleDateString("en-us", {
@@ -19,6 +36,16 @@ const getDate = (date) => {
     <Head :title="$page.component" />
 
     <div class="max-w-6xl mx-auto py-8 px-4">
+        <div class="flex justify-end mb-4">
+            <div class="w-1/4">
+                <input
+                    type="text"
+                    placeholder="Search..."
+                    v-model="search"
+                    class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-200"
+                />
+            </div>
+        </div>
         <div
             class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden"
         >
