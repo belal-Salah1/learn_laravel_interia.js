@@ -28,7 +28,7 @@ class AuthController extends Controller
         Auth::login($user);
 
         // redirect to the home page
-        return redirect()->route('home');
+        return redirect()->route('dashboard')->with('message', 'Welcome to laravel Inertia vue app');
     }
 
     public function login(UserLoginRequest $request)
@@ -38,7 +38,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->remember)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('dashboard');
+            return redirect()->intended('home');
         }
 
         return back()->withErrors([
