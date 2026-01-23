@@ -1,4 +1,5 @@
 <script setup>
+import paginationLinks from "../components/paginationLinks.vue";
 import { computed } from "vue";
 
 const props = defineProps({
@@ -78,31 +79,8 @@ const getDate = (date) => {
                 </tbody>
             </table>
         </div>
-        <div class="mt-8 flex justify-between items-center">
-            <p class="text-slate-600 text-sm">
-                Showing {{ users.from }} to {{ users.to }} of
-                {{ users.total }} results
-            </p>
-            <div class="flex items-center gap-1">
-                <template v-for="link in users.links" :key="link.label">
-                    <Link
-                        v-if="link.url"
-                        :href="link.url"
-                        v-html="link.label"
-                        class="px-4 py-2 text-sm rounded-lg border border-slate-200 transition-all duration-200 hover:bg-white hover:shadow-md hover:border-blue-400"
-                        :class="{
-                            'bg-blue-600 text-white border-blue-600 hover:bg-blue-700 hover:border-blue-700 font-bold shadow-sm ring-2 ring-blue-100':
-                                link.active,
-                            'bg-white text-slate-600': !link.active,
-                        }"
-                    />
-                    <span
-                        v-else
-                        v-html="link.label"
-                        class="px-4 py-2 text-sm rounded-lg border border-slate-100 text-slate-300 bg-slate-50 cursor-not-allowed"
-                    />
-                </template>
-            </div>
+        <div>
+            <paginationLinks :paginator="users" />
         </div>
     </div>
 </template>
