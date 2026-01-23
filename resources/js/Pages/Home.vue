@@ -8,6 +8,7 @@ import { debounce } from "lodash";
 const props = defineProps({
     users: Object,
     searchTerm: String,
+    can: Object,
 });
 
 const search = ref(props.searchTerm);
@@ -75,6 +76,7 @@ const getDate = (date) => {
                         </th>
                         <th
                             class="px-6 py-4 text-sm font-semibold text-slate-700"
+                            v-if="can.delete_user"
                         >
                             Delete
                         </th>
@@ -108,7 +110,10 @@ const getDate = (date) => {
                         <td class="px-6 py-4 text-sm text-slate-600">
                             {{ getDate(user.created_at) }}
                         </td>
-                        <td class="px-6 py-4 text-center">
+                        <td
+                            class="px-6 py-4 text-center"
+                            v-if="can.delete_user"
+                        >
                             <button
                                 class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:shadow-red-200 group"
                             >
