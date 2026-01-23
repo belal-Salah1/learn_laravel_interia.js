@@ -11,6 +11,12 @@ const props = defineProps({
     can: Object,
 });
 
+const deleteUser = (id) => {
+    if (confirm("Are you sure you want to delete this user?")) {
+        router.delete(`/users/${id}`);
+    }
+};
+
 const search = ref(props.searchTerm);
 watch(
     search,
@@ -115,6 +121,7 @@ const getDate = (date) => {
                             v-if="can.delete_user"
                         >
                             <button
+                                @click="deleteUser(user.id)"
                                 class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:shadow-red-200 group"
                             >
                                 <svg

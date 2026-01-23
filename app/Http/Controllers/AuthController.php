@@ -7,6 +7,7 @@ use App\Http\Requests\UserValidateRequst;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class AuthController extends Controller
@@ -55,5 +56,18 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/register');
+    }
+
+    public function destroy(User $user)
+    {
+        Gate::authorize('delete', $user);
+
+        if ($user->avatar) {
+            Storage::disk('public')->delete($user->avatar);
+        }
+
+        $user->delete();
+
+        return back()->with('message', 'User deleted successfully');
     }
 }

@@ -37,4 +37,5 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::inertia('/dashboard', 'Dashboard')->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::delete('/users/{user}', [AuthController::class, 'destroy'])->name('users.destroy');
 });
