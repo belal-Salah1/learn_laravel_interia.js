@@ -73,6 +73,11 @@ const getDate = (date) => {
                         >
                             Registration Date
                         </th>
+                        <th
+                            class="px-6 py-4 text-sm font-semibold text-slate-700"
+                        >
+                            Delete
+                        </th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -102,6 +107,26 @@ const getDate = (date) => {
                         </td>
                         <td class="px-6 py-4 text-sm text-slate-600">
                             {{ getDate(user.created_at) }}
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button
+                                class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:shadow-red-200 group"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    class="w-5 h-5 transform group-hover:scale-110 transition-transform duration-200"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                    />
+                                </svg>
+                            </button>
                         </td>
                     </tr>
                 </tbody>
