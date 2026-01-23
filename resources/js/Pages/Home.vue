@@ -7,9 +7,10 @@ import { debounce } from "lodash";
 
 const props = defineProps({
     users: Object,
+    searchTerm: String,
 });
 
-const search = ref("");
+const search = ref(props.searchTerm);
 watch(
     search,
     debounce(

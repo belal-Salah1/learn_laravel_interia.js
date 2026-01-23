@@ -2,11 +2,21 @@
 
 use App\Http\Controllers\AuthController;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
-Route::inertia('/', 'Home', [
-    'users' => User::paginate(10),
-])->name('home');
+Route::get('/', function (Request $request) {
+    return Inertia::render('Home', [
+        'users' => User::When($request->search, function ($query) use ($request) {
+            $query
+                ->where('name', 'like', '%'.$request->search.'%')
+                ->orWhere('email', 'like', '%'.$request->search.'%');
+        })->paginate(10)->withQueryString(),
+
+        'searchTerm' => $request->search,
+    ]);
+})->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::inertia('/register', 'Auth/Register')->name('register');
