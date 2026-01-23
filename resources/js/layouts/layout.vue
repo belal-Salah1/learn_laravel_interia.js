@@ -10,10 +10,28 @@
     </Head>
     <div class="">
         <header>
-            <nav class="flex justify-between bg-gray-200 p-4">
-                <h1 class="text-3x font-bold">
-                    {{ $page.props.auth.user?.name ?? "Guest" }}
-                </h1>
+            <nav
+                class="flex justify-between items-center flex-row bg-gray-200 p-4"
+            >
+                <div
+                    class="flex items-center gap-3"
+                    v-if="$page.props.auth.user"
+                >
+                    <div class="relative group">
+                        <img
+                            class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm ring-2 ring-slate-300 transition-all hover:ring-blue-400"
+                            :src="
+                                $page.props.auth.user?.avatar
+                                    ? '/storage/' + $page.props.auth.user.avatar
+                                    : '/storage/avatars/default.png'
+                            "
+                            :alt="$page.props.auth.user.name"
+                        />
+                    </div>
+                    <h1 class="text-xl font-semibold text-slate-800">
+                        {{ $page.props.auth.user.name }}
+                    </h1>
+                </div>
                 <div class="flex items-center space-x-3">
                     <Link
                         :href="route('home')"

@@ -5,15 +5,23 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UserLoginRequest;
 use App\Http\Requests\UserValidateRequst;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class AuthController extends Controller
 {
     public function store(UserValidateRequst $request)
     {
-        // create the user
+
         $data = $request->validated();
+
+        // upload avatar
+        if ($request->hasFile('avatar')) {
+            $data['avatar'] = Storage::disk('public')->putFile('avatars', $request->avatar);
+        }
+
+        // create the user
         $user = User::create($data);
 
         // login the user
@@ -21,7 +29,6 @@ class AuthController extends Controller
 
         // redirect to the home page
         return redirect()->route('home');
-
     }
 
     public function login(UserLoginRequest $request)
